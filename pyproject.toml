@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nl-2-sql-agent"
+version = "0.1.0"
+description = "Natural language to SQL reasoning agent with schema routing and domain bootstrap"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+	"google-genai>=0.7.0",
+	"fastapi>=0.115.0",
+	"psycopg2-binary>=2.9.0",
+	"python-dotenv>=1.0",
+	"pyyaml>=6.0",
+	"rich>=13.0",
+	"sqlalchemy>=2.0.0",
+	"sqlglot>=25.0.0",
+	"uvicorn>=0.30.0",
+]
+
+[project.scripts]
+nl2sql-agent = "nl2sql.agent:main"
+
+[project.optional-dependencies]
+dev = [
+	"pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

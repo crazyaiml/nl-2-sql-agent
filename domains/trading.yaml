@@ -1,0 +1,62 @@
+domain: Trading & Market Intelligence
+
+metrics:
+  stock_performance:
+    table: stockprice
+    key_columns: [id, name, sector, close, change, change_1_week, change_1_month, perf_3m, perf_6m, perf_ytd, volume, rsi, recommendation_mark]
+    description: Current stock snapshot — price, % change across timeframes, sector, RSI, technical recommendation
+    causal_chain: [sector_macro, earnings, volume_spike, technical_breakdown, market_sentiment]
+
+  price_history:
+    table: stock_price_history
+    key_columns: [ticker, date, open_price, high_price, low_price, close_price, volume]
+    description: Historical daily OHLCV data per ticker — use for trend analysis and anomaly detection
+    causal_chain: [trend_reversal, support_breach, volume_confirmation]
+
+  trade_opportunities:
+    table: trade_opportunities
+    key_columns: [symbol, pattern, status, abnormality_score, entry_price, stop_price, target_price, created_date, closed_at]
+    description: Trade setups identified (spring, breakout etc.) with status open/closed and scoring
+    causal_chain: [pattern_quality, timing, execution_discipline]
+
+  ml_signals:
+    table: ml_predictions
+    key_columns: [symbol, prediction_data, created_at]
+    description: ML model predictions — direction/breakout/trend signals with confidence and reliability scores
+    causal_chain: [model_agreement, confidence_level, signal_recency]
+
+  market_news:
+    table: stock_news
+    key_columns: [symbol, headline, summary, datetime, source, sentiment]
+    description: News headlines with sentiment scores — links events to price moves
+    causal_chain: [sentiment_shift, catalyst_event, macro_news]
+
+  crypto_signals:
+    table: crypto_signal_history
+    key_columns: [id, symbol, signal_type, signal_value, timestamp]
+    description: Historical crypto trading signals
+    causal_chain: [signal_type, momentum, volume_divergence]
+
+  crypto_prices:
+    table: cryptoprice
+    key_columns: [symbol, price, change_24h, volume_24h, market_cap]
+    description: Current crypto prices and 24h metrics
+    causal_chain: [btc_dominance, fear_greed, on_chain_flows]
+
+  watchlists:
+    table: watchlists
+    key_columns: [id, name, symbols, created_at]
+    description: User-defined stock watchlists
+
+causal_hints:
+  - Stock price drops can be caused by earnings misses, sector rotation, macro events, or technical breakdown
+  - Volume spike accompanying a price drop signals institutional selling (more significant)
+  - RSI below 30 indicates oversold; above 70 indicates overbought
+  - "recommendation_mark in stockprice: positive value is buy signal, negative is sell signal (TradingView composite)"
+  - Sector performance is calculated by averaging change across all stocks in that sector
+  - ML prediction overall_score > 70 is STRONG BUY, < 30 is STRONG SELL
+  - Trade opportunity status=open means active setup; closed means completed or rejected
+  - News sentiment near 0 is neutral; positive means bullish news; negative means bearish
+  - perf_ytd is year-to-date performance; perf_3m is 3-month performance
+  - change column in stockprice is the latest day % change
+  - Historical trend analysis: compare recent close_price vs 20/50/200 day averages in stockprice (sma20_day, sma50_day, sma200_day)
