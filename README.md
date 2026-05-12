@@ -1,6 +1,10 @@
 # NL-2-SQL Reasoning Agent
 This repository contains a natural language agent that connects to a SQL database, learns schema + domain context, and answers questions using a ReAct SQL loop.
 
+<a href="https://superml.dev/tools/nl-2-sql-agent" target="_blank" rel="noopener noreferrer">
+  <img src="https://superml.dev/api/badge/nl-2-sql-agent.svg" alt="NL-2-SQL-Agent listed on SuperML" width="210" height="44" />
+</a>
+
 It can:
 - Connect to any SQL database supported by SQLAlchemy
 - Introspect table/column schema automatically
